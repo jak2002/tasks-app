@@ -1,0 +1,257 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width, 248px);
+  height: 100vh;
+  height: 100dvh;
+  padding: 18px 14px;
+  background: linear-gradient(to right, rgba(223, 214, 214), whitesmoke );
+  color: var(--text-primary, #0f172a);
+  border-right: 1px solid var(--border-color, #e2e8f0);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 0.2s ease, padding 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease;
+  z-index: 35;
+}
+
+.sidebar.collapsed {
+  width: var(--sidebar-collapsed-width, 76px);
+  padding: 18px 10px;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.sidebar-logo h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar.collapsed .sidebar-logo {
+  justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-logo h2 {
+  display: none;
+}
+
+.sidebar-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color, #cbd5e1);
+  background: var(--bg-subtle, #f8fafc);
+  color: var(--text-secondary, #475569);
+  border-radius: var(--radius-sm, 8px);
+  padding: 6px 10px;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.sidebar-collapse-btn:hover {
+  background-color: var(--bg-hover, #eef2f6);
+  color: var(--text-primary, #0f172a);
+}
+
+.sidebar-collapse-btn:focus-visible,
+.sidebar-btn:focus-visible {
+  outline: 2px solid var(--accent, #2563eb);
+  outline-offset: 2px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.sidebar-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 10px);
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-btn:hover {
+  background-color: var(--bg-hover, #eef2f6);
+  color: var(--text-primary, #0f172a);
+}
+
+.sidebar.collapsed .sidebar-btn {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.sidebar-btn.active {
+  background-color: var(--accent-soft, rgba(37, 99, 235, 0.12));
+  color: var(--accent, #2563eb);
+  font-weight: 600;
+}
+
+.sidebar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.sidebar-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar.collapsed .sidebar-text {
+  display: none;
+}
+
+.sidebar-badge {
+  margin-left: auto;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: var(--accent-soft, rgba(37, 99, 235, 0.16));
+  color: var(--accent, #2563eb);
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed .sidebar-badge {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  margin-left: 0;
+  padding: 1px 5px;
+  font-size: 0.65rem;
+}
+
+/* Optional footer/profile section inside Sidebar */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Dark theme overrides */
+.app.dark .sidebar {
+  background-color: var(--bg-surface, #111827);
+  color: white;
+  border-right-color: var(--border-color, #1f2937);
+}
+
+.app.dark .sidebar-btn.active {
+  background-color: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+}
+
+.app.dark .sidebar-badge {
+  background-color: rgba(59, 130, 246, 0.25);
+  color: #93c5fd;
+}
+
+/* Mobile & Tablet Breakpoint */
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar,
+  .sidebar.collapsed {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: auto;
+    padding: 10px 14px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+    gap: 10px;
+    overflow-y: visible;
+    z-index: 45;
+  }
+
+  .sidebar.collapsed .sidebar-logo {
+    justify-content: space-between;
+  }
+
+  .sidebar.collapsed .sidebar-logo h2 {
+    display: block;
+  }
+
+  .sidebar-collapse-btn {
+    display: none;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-btn,
+  .sidebar.collapsed .sidebar-btn {
+    width: auto;
+    flex-shrink: 0;
+    justify-content: flex-start;
+    padding: 7px 12px;
+    white-space: nowrap;
+  }
+
+  .sidebar.collapsed .sidebar-text {
+    display: inline;
+  }
+
+  .sidebar.collapsed .sidebar-badge {
+    position: static;
+    margin-left: 4px;
+    padding: 2px 7px;
+    font-size: 0.74rem;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+}
